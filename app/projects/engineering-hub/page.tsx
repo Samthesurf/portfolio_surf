@@ -50,7 +50,7 @@ const PlayStoreIcon = () => (
 export const metadata: Metadata = {
   title: "Engineering Hub — AI Learning Platform Case Study",
   description:
-    "Case study for Engineering Hub, an AI learning platform for engineering students with course organization, fast PDF delivery, Gemini-generated quizzes, and AI-marked theory answers.",
+    "Case study for Engineering Hub, an adaptive AI learning platform for engineering students: a CourseGen pipeline that turned textbooks into 426 courses and ~142,000 questions, Bayesian Knowledge Tracing, spaced repetition, and Android + web apps on the Cloudflare edge.",
   alternates: {
     canonical: "/projects/engineering-hub",
   },
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     url: `${SITE.url}/projects/engineering-hub`,
     title: "Engineering Hub — AI Learning Platform Case Study",
     description:
-      "AI learning platform for engineering students, built around course materials, practice questions, theory feedback, and fast document delivery.",
+      "Adaptive study platform for engineering students: CourseGen PDF-to-question pipeline, Bayesian Knowledge Tracing, spaced repetition, and Android + web apps served from Cloudflare Workers.",
     images: [SITE.ogImage],
   },
 };
@@ -73,7 +73,7 @@ const engineeringHubJsonLd = {
       name: "Engineering Hub",
       url: `${SITE.url}/projects/engineering-hub`,
       description:
-        "Engineering Hub is an AI learning platform for engineering students. It organizes course materials, delivers large PDFs through Cloudflare R2, and uses Google Gemini to generate quizzes, evaluate theory answers, and provide study feedback.",
+        "Engineering Hub is an adaptive AI learning platform for engineering students. A CourseGen pipeline turns textbook PDFs into structured courses and practice questions (426 courses, ~142,000 questions), a Bayesian Knowledge Tracing engine schedules spaced repetition reviews, and Android and web apps share one Cloudflare edge API.",
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web, Android",
       author: { "@id": `${SITE.url}/#person` },
@@ -88,13 +88,16 @@ const engineeringHubJsonLd = {
       },
       sameAs: "https://engineeringhub.nasurf25.workers.dev",
       keywords: [
-        "AI learning platform",
+        "adaptive learning platform",
         "engineering education",
+        "Bayesian Knowledge Tracing",
+        "spaced repetition",
+        "CourseGen",
         "Flutter app",
-        "Firebase",
-        "Cloudflare R2",
+        "React web app",
+        "Cloudflare Workers",
+        "Cloudflare D1",
         "Google Gemini",
-        "quiz generation",
         "RAG",
       ].join(", "),
     },
@@ -121,14 +124,15 @@ const engineeringHubJsonLd = {
 };
 
 const highlights = [
-  { label: "Platforms", value: "Android, Web (iOS-ready)" },
-  { label: "Architecture", value: "Clean Architecture (BLoC/GetX)" },
-  { label: "AI Integration", value: "Google Gemini" },
-  { label: "Real-time DB", value: "Firebase Firestore" },
-  { label: "Edge CDN", value: "Cloudflare R2 + Workers" },
+  { label: "Platforms", value: "Android app + Web app" },
+  { label: "Course Content", value: "426 courses · 9 departments" },
+  { label: "Practice Content", value: "~142,000 generated questions" },
+  { label: "Learning Engine", value: "Bayesian Knowledge Tracing + spaced repetition" },
+  { label: "AI Integration", value: "Google Gemini (quiz gen, marking, assistant)" },
+  { label: "Infrastructure", value: "Cloudflare Workers + D1 + R2" },
   {
     label: "Core Value",
-    value: "Personalized learning & fast document delivery",
+    value: "Adaptive learning that decides what you review next",
   },
 ];
 
@@ -206,11 +210,15 @@ export default function EngineeringHubCaseStudyPage() {
               </span>
             </h1>
             <p className="mt-6 text-lg md:text-xl text-slate-600 dark:text-gray-400 leading-relaxed max-w-3xl">
-              Engineering Hub helps engineering students turn scattered course
-              materials into structured study sessions. It combines organized
-              course content, fast PDF delivery, Gemini-generated practice
-              questions, AI-marked theory answers, and progress tracking in one
-              Flutter app.
+              Engineering Hub turns scattered course materials into an adaptive
+              study system for engineering students. A PDF-to-questions
+              pipeline powers 426 courses and ~142,000 practice questions, a
+              Bayesian knowledge-tracing engine schedules what to review next,
+              and the same account works on Android and the web, all served
+              from the Cloudflare edge.
+            </p>
+            <p className="mt-4 text-sm font-medium text-slate-500 dark:text-gray-500">
+              Built for BuildVerse 2026 · The John Amhanesi Foundation
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a
@@ -292,6 +300,64 @@ export default function EngineeringHubCaseStudyPage() {
                     - Supports image-based review for handwritten solutions
                   </li>
                   <li>- Handles LaTeX-heavy math and engineering content</li>
+                  <li>
+                    - Course assistant for quick explanations while studying
+                  </li>
+                </ul>
+              </div>
+
+              <div className="rounded-3xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 p-8">
+                <h3 className="text-xl font-bold mb-3">
+                  CourseGen Content Pipeline
+                </h3>
+                <ul className="space-y-2 text-slate-600 dark:text-gray-400">
+                  <li>
+                    - Turns raw textbook PDFs into structured courses: OCR,
+                    semantic embeddings (BGE-M3), ChromaDB retrieval, then
+                    Gemini-generated outlines and questions
+                  </li>
+                  <li>
+                    - Produced 426 courses and ~142,000 questions across 9
+                    engineering departments
+                  </li>
+                  <li>
+                    - Resumable, cost-tracked, and key-balanced for
+                    high-volume generation
+                  </li>
+                </ul>
+              </div>
+
+              <div className="rounded-3xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 p-8">
+                <h3 className="text-xl font-bold mb-3">
+                  Adaptive Learning Engine
+                </h3>
+                <ul className="space-y-2 text-slate-600 dark:text-gray-400">
+                  <li>
+                    - Bayesian Knowledge Tracing estimates mastery probability
+                    for every topic
+                  </li>
+                  <li>
+                    - Spaced repetition schedules each question and flashcard
+                    for the right review day
+                  </li>
+                  <li>
+                    - The same engine runs in Dart and TypeScript, so phone
+                    and web stay in sync
+                  </li>
+                </ul>
+              </div>
+
+              <div className="rounded-3xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 p-8">
+                <h3 className="text-xl font-bold mb-3">
+                  Flashcards + Cross-Device Sync
+                </h3>
+                <ul className="space-y-2 text-slate-600 dark:text-gray-400">
+                  <li>- Flip-card flashcards with explanations</li>
+                  <li>
+                    - Quiz attempts sync across devices, so a session started
+                    on the phone continues on the web
+                  </li>
+                  <li>- Profiles persist to the cloud</li>
                 </ul>
               </div>
 
@@ -304,6 +370,9 @@ export default function EngineeringHubCaseStudyPage() {
                   <li>- Local caching for faster repeat access and offline use</li>
                   <li>
                     - In-app PDF viewing tuned for textbooks and lecture notes
+                  </li>
+                  <li>
+                    - Course editor with a 10-course limit and review mode
                   </li>
                 </ul>
               </div>
@@ -348,27 +417,28 @@ export default function EngineeringHubCaseStudyPage() {
               <div className="rounded-3xl bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-8">
                 <h3 className="text-lg font-bold mb-3">Frontend</h3>
                 <ul className="space-y-2 text-slate-600 dark:text-gray-400">
-                  <li>- Flutter 3.x + Dart</li>
-                  <li>- Clean Architecture with BLoC / GetX</li>
-                  <li>- Shared codebase for Android and web</li>
+                  <li>- Flutter app (Clean Architecture, BLoC) for Android</li>
+                  <li>- React 19 + Vite + TypeScript web app</li>
+                  <li>- One adaptive engine implemented in Dart and TypeScript</li>
                 </ul>
               </div>
 
               <div className="rounded-3xl bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-8">
-                <h3 className="text-lg font-bold mb-3">AI + Data</h3>
+                <h3 className="text-lg font-bold mb-3">API + Data</h3>
                 <ul className="space-y-2 text-slate-600 dark:text-gray-400">
-                  <li>- Google Gemini for question generation and evaluation</li>
-                  <li>- Firestore for user state, progress, and content data</li>
-                  <li>- Response handling built around math-heavy output</li>
+                  <li>- Cloudflare Workers edge API</li>
+                  <li>- D1 (SQLite) with 8 tables, 426 courses, ~142K questions</li>
+                  <li>- Firebase Auth (email + Google)</li>
+                  <li>- R2 for course documents and uploads</li>
                 </ul>
               </div>
 
               <div className="rounded-3xl bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 p-8">
-                <h3 className="text-lg font-bold mb-3">Edge Delivery</h3>
+                <h3 className="text-lg font-bold mb-3">AI + Content</h3>
                 <ul className="space-y-2 text-slate-600 dark:text-gray-400">
-                  <li>- Cloudflare R2 for course documents</li>
-                  <li>- Workers proxy with caching and range-request support</li>
-                  <li>- Built to keep large learning resources responsive</li>
+                  <li>- Google Gemini for quiz generation, marking, and answers</li>
+                  <li>- BGE-M3 embeddings + ChromaDB for RAG retrieval</li>
+                  <li>- CourseGen Python pipeline (multi-engine OCR, resumable)</li>
                 </ul>
               </div>
             </div>
