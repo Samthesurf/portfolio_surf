@@ -124,6 +124,7 @@ const engineeringHubJsonLd = {
 };
 
 const highlights = [
+  { label: "Downloads", value: "300+ on Google Play" },
   { label: "Platforms", value: "Android app + Web app" },
   { label: "Course Content", value: "426 courses · 9 departments" },
   { label: "Practice Content", value: "~142,000 generated questions" },
