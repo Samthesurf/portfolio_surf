@@ -1,0 +1,57 @@
+{
+  "platform": {
+    "os": "linux",
+    "arch": "x86_64",
+    "display_server": "wayland",
+    "wayland_display": "wayland-0",
+    "x11_display": ":1",
+    "desktop": "KDE",
+    "xdg_session_type": "wayland",
+    "dbus_session_bus_address": "unix:path=/run/user/1000/bus",
+    "pid": 170775
+  },
+  "windowing": {
+    "kdotool_present": true,
+    "list_windows": {
+      "ok": true,
+      "detail": "kdotool enumerated 24 top-level window(s)"
+    },
+    "backend": "kdotool (KDE/KWin over D-Bus)"
+  },
+  "input": {
+    "in_input_group": true,
+    "uinput_writable": true,
+    "uinput_path": "/dev/uinput",
+    "ydotool_present": true,
+    "backend": "/dev/uinput virtual device (python-uinput)"
+  },
+  "accessibility": {
+    "available": false,
+    "backend": "none",
+    "element_targeting": false
+  },
+  "screenshot": {
+    "spectacle_present": true,
+    "backend": "spectacle (non-interactive) + Pillow crop/validate"
+  },
+  "portals": {
+    "remote_desktop": {
+      "ok": true,
+      "detail": "interface exposes .Start"
+    },
+    "screenshot_portal": {
+      "ok": true,
+      "detail": "interface exposes .Screenshot"
+    }
+  },
+  "can_list_windows": true,
+  "can_focus_windows": true,
+  "can_send_input": true,
+  "can_capture": true,
+  "can_semantic_target": false,
+  "readiness": {
+    "ready": true,
+    "blockers": [],
+    "recommended_next_step": "kwin-mcp is ready"
+  }
+}

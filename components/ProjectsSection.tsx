@@ -25,12 +25,21 @@ import campusMobileActivities from "../assets/campus-career/campus-mobile-activi
 import campusMobileHighlights from "../assets/campus-career/campus-mobile-highlights.png";
 import abuadEngineeringPortal from "../assets/abuad-engineering/obe-portal-desktop.png";
 
+// More projects visuals
+import dactionHero from "../assets/daction/daction-desktop-hero.png";
+import dictationGui from "../assets/way-dictation/dictation-gui.png";
+import doctorTerminal from "../assets/kwin-mcp/doctor-terminal.png";
+
 import firebaseLogo from "../assets/firebase-1.svg";
 import cloudflareLogo from "../assets/cloudflare.svg";
 import oracleLogo from "../assets/oracle-corporation-logo.svg";
 import dockerLogo from "../assets/docker-4.svg";
 import googleCloudLogo from "../assets/google-cloud-1.svg";
 import geminiLogo from "../assets/500px-Google_Gemini_icon_2025.svg.png";
+import rustLogo from "../assets/tech/rust.svg";
+import kdeLogo from "../assets/tech/kde.svg";
+import pypiLogo from "../assets/tech/pypi.svg";
+import typescriptLogo from "../assets/tech/typescript.svg";
 
 // --- Helper Components ---
 
@@ -185,6 +194,52 @@ const GeminiIcon = () => (
   <div className="w-full h-full relative">
     <Image src={geminiLogo} alt="Gemini" fill className="object-contain" />
   </div>
+);
+
+const RustIcon = () => (
+  <div className="w-full h-full relative">
+    <Image src={rustLogo} alt="Rust" fill className="object-contain" />
+  </div>
+);
+
+const KdeIcon = () => (
+  <div className="w-full h-full relative">
+    <Image src={kdeLogo} alt="KDE" fill className="object-contain" />
+  </div>
+);
+
+const PypiIcon = () => (
+  <div className="w-full h-full relative">
+    <Image src={pypiLogo} alt="PyPI" fill className="object-contain" />
+  </div>
+);
+
+const TypescriptIcon = () => (
+  <div className="w-full h-full relative">
+    <Image src={typescriptLogo} alt="TypeScript" fill className="object-contain" />
+  </div>
+);
+
+const GroqIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-full h-full" fill="currentColor" aria-hidden="true">
+    <path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" />
+  </svg>
+);
+
+const McpIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    className="w-full h-full"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M9 2v6M15 2v6M7 8h10v3a5 5 0 0 1-10 0V8Z" />
+    <path d="M12 16v6" />
+  </svg>
 );
 
 const ReactIcon = () => (
@@ -545,6 +600,85 @@ const projects: Project[] = [
     },
     featured: true,
     hideMobileNotch: true,
+  },
+];
+
+// --- More Projects Data (compact row) ---
+
+interface MoreProject {
+  title: string;
+  description: string;
+  image: StaticImageData;
+  imagePosition?: string;
+  imageFit?: "cover" | "contain";
+  tags: string[];
+  techStack: { name: string; icon: TechIcon }[];
+  links: {
+    github?: string;
+    site?: string;
+    siteLabel?: string;
+  };
+}
+
+const moreProjects: MoreProject[] = [
+  {
+    title: "Daction Initiative",
+    description:
+      "Website for DACTION Initiative, a youth-led environmental nonprofit in Lekki, Lagos: programs, team, gallery, and a full SEO pipeline with static prerendering, IndexNow, and JSON-LD.",
+    image: dactionHero,
+    tags: [
+      "React",
+      "Vite",
+      "TypeScript",
+      "Cloudflare Pages",
+      "SEO",
+      "IndexNow",
+    ],
+    techStack: [
+      { name: "React", icon: ReactIcon },
+      { name: "Vite", icon: ViteIcon },
+      { name: "TypeScript", icon: TypescriptIcon },
+      { name: "Cloudflare", icon: CloudflareIcon },
+    ],
+    links: {
+      github: "https://github.com/Samthesurf/Danny_website",
+      site: "https://dactioninitiative.com",
+      siteLabel: "Visit Site",
+    },
+  },
+  {
+    title: "Way Dictation",
+    description:
+      "Native Linux speech-to-text that transcribes audio and types into any focused app, powered by Groq and OpenRouter. Shipped as an AppImage and RPM.",
+    image: dictationGui,
+    imageFit: "contain",
+    tags: ["Rust", "Groq", "OpenRouter", "Linux", "Wayland"],
+    techStack: [
+      { name: "Rust", icon: RustIcon },
+      { name: "Groq", icon: GroqIcon },
+    ],
+    links: {
+      github: "https://github.com/Samthesurf/Way-Dictation",
+    },
+  },
+  {
+    title: "kwin-mcp",
+    description:
+      "MCP server that gives AI agents full control of KDE Plasma on Wayland: window listing, screenshots, clicks, typing, and AT-SPI targeting. Published on PyPI.",
+    image: doctorTerminal,
+    imagePosition: "object-top",
+    tags: ["Python", "MCP", "KDE", "KWin", "Wayland"],
+    techStack: [
+      { name: "Python", icon: PythonIcon },
+      { name: "MCP", icon: McpIcon },
+      { name: "KDE", icon: KdeIcon },
+      { name: "PyPI", icon: PypiIcon },
+    ],
+    links: {
+      github: "https://github.com/Samthesurf/kwin-mcp",
+      site: "https://pypi.org/project/kwin-mcp-server/",
+      siteLabel: "PyPI",
+    },
   },
 ];
 
@@ -1079,6 +1213,82 @@ export default function ProjectsSection() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* More Projects */}
+        <div className="mt-28">
+          <div className="text-center mb-12">
+            <h3 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3">
+              More <span className="text-blue-500 dark:text-blue-400">Projects</span>
+            </h3>
+            <p className="text-slate-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
+              Tools and products I have shipped alongside client work.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {moreProjects.map((project) => (
+              <article
+                key={project.title}
+                className="group flex flex-col rounded-2xl bg-white/70 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 backdrop-blur-xl overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-500/40 transition-all duration-300"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-black/40">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} screenshot`}
+                    fill
+                    className={`${project.imageFit === "contain" ? "object-contain p-4" : `object-cover ${project.imagePosition ?? "object-center"}`} transition-transform duration-500 group-hover:scale-[1.03]`}
+                  />
+                </div>
+                <div className="p-5 flex flex-col flex-1">
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                    {project.title}
+                  </h4>
+                  <p className="text-sm text-slate-600 dark:text-gray-400 leading-relaxed mb-4 flex-1">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-gray-400"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-4 pt-3 border-t border-slate-200/70 dark:border-white/10">
+                    {project.links.github && (
+                      <a
+                        href={project.links.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                      >
+                        <div className="w-4 h-4">
+                          <GitHubIcon />
+                        </div>
+                        <span>GitHub</span>
+                      </a>
+                    )}
+                    {project.links.site && (
+                      <a
+                        href={project.links.site}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                      >
+                        <div className="w-4 h-4">
+                          <GlobeIcon />
+                        </div>
+                        <span>{project.links.siteLabel ?? "Visit Site"}</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
 
