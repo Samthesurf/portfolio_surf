@@ -14,10 +14,7 @@ export default function BlogSection() {
       <div className="container relative z-10 mx-auto max-w-6xl">
         <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">
-              From the blog
-            </p>
-            <h2 className="mt-3 text-4xl font-bold text-slate-900 dark:text-white md:text-5xl lg:text-6xl">
+            <h2 className="text-4xl font-bold text-slate-900 dark:text-white md:text-5xl lg:text-6xl">
               The decisions behind the products.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-gray-400 md:text-xl">

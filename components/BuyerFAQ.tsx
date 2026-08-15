@@ -41,9 +41,6 @@ export default function BuyerFAQ() {
     <section className="bg-slate-50 px-6 py-24 transition-colors duration-300 dark:bg-[#050505] md:px-12 lg:px-24">
       <div className="container mx-auto max-w-5xl">
         <div className="mb-12 text-center">
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">
-            Before we start
-          </p>
           <h2 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white md:text-5xl lg:text-6xl">
             Questions clients <span className="text-blue-500 dark:text-blue-400">usually ask</span>
           </h2>
