@@ -22,8 +22,9 @@ const AnimatedText: React.FC<AnimatedTextProps> = ({
     return () => clearTimeout(timer);
   }, []);
 
-  // Split text into individual characters
-  const characters = text.split('');
+  // Split text into words (whitespace runs included) so line breaks
+  // only happen at word boundaries, never mid-word.
+  const chunks = text.split(/(\s+)/).filter(Boolean);
 
   // Container animation variants
   const containerVariants = {
@@ -70,20 +71,28 @@ const AnimatedText: React.FC<AnimatedTextProps> = ({
         animate={isVisible ? "visible" : "hidden"}
         aria-hidden="true"
       >
-        {characters.map((char, index) => (
-          <motion.span
-            key={index}
-            variants={characterVariants}
-            className="inline-block"
-            style={{
-              // Preserve spaces and other whitespace
-              display: char === ' ' ? 'inline-block' : 'inline-block',
-              width: char === ' ' ? '0.3em' : 'auto',
-            }}
-          >
-            {char === ' ' ? '\u00A0' : char}
-          </motion.span>
-        ))}
+        {chunks.map((chunk, chunkIndex) => {
+          const isWhitespace = /^\s+$/.test(chunk);
+          return (
+            <span
+              key={chunkIndex}
+              className={isWhitespace ? "inline-block" : "inline-block whitespace-nowrap"}
+            >
+              {chunk.split("").map((char, charIndex) => (
+                <motion.span
+                  key={`${chunkIndex}-${charIndex}`}
+                  variants={characterVariants}
+                  className="inline-block"
+                  style={{
+                    width: char === " " ? "0.3em" : "auto",
+                  }}
+                >
+                  {char === " " ? "\u00A0" : char}
+                </motion.span>
+              ))}
+            </span>
+          );
+        })}
       </motion.div>
     </div>
   );
