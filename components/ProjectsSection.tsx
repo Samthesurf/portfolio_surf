@@ -29,6 +29,7 @@ import abuadEngineeringPortal from "../assets/abuad-engineering/obe-portal-deskt
 import dactionHero from "../assets/daction/daction-desktop-hero.png";
 import dictationGui from "../assets/way-dictation/dictation-gui.png";
 import doctorTerminal from "../assets/kwin-mcp/doctor-terminal.png";
+import doceebotDesktop from "../assets/doceebot/doceebot-desktop.png";
 
 import firebaseLogo from "../assets/firebase-1.svg";
 import cloudflareLogo from "../assets/cloudflare.svg";
@@ -40,6 +41,8 @@ import rustLogo from "../assets/tech/rust.svg";
 import kdeLogo from "../assets/tech/kde.svg";
 import pypiLogo from "../assets/tech/pypi.svg";
 import typescriptLogo from "../assets/tech/typescript.svg";
+import postgresqlLogo from "../assets/tech/postgresql.svg";
+import fastapiLogo from "../assets/tech/fastapi.svg";
 
 // --- Helper Components ---
 
@@ -217,6 +220,18 @@ const PypiIcon = () => (
 const TypescriptIcon = () => (
   <div className="w-full h-full relative">
     <Image src={typescriptLogo} alt="TypeScript" fill className="object-contain" />
+  </div>
+);
+
+const PostgresqlIcon = () => (
+  <div className="w-full h-full relative">
+    <Image src={postgresqlLogo} alt="PostgreSQL" fill className="object-contain" />
+  </div>
+);
+
+const FastapiIcon = () => (
+  <div className="w-full h-full relative">
+    <Image src={fastapiLogo} alt="FastAPI" fill className="object-contain" />
   </div>
 );
 
@@ -621,6 +636,34 @@ interface MoreProject {
 }
 
 const moreProjects: MoreProject[] = [
+  {
+    title: "Doceebot",
+    description:
+      "Chat-first work memory for people who work away from a desk: send a voice note, photo, or location via WhatsApp or Telegram, and Doceebot turns it into structured work records, summaries, and generated reports.",
+    image: doceebotDesktop,
+    tags: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "WhatsApp",
+      "Telegram",
+      "Gemini AI",
+      "DeepSeek",
+      "Cloudflare",
+    ],
+    techStack: [
+      { name: "Python", icon: PythonIcon },
+      { name: "FastAPI", icon: FastapiIcon },
+      { name: "PostgreSQL", icon: PostgresqlIcon },
+      { name: "Gemini", icon: GeminiIcon },
+      { name: "Cloudflare", icon: CloudflareIcon },
+    ],
+    links: {
+      github: "https://github.com/Samthesurf/Doceebot",
+      site: "https://doceebot.name.ng",
+      siteLabel: "Live",
+    },
+  },
   {
     title: "Daction Initiative",
     description:
