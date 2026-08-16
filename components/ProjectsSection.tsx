@@ -29,7 +29,7 @@ import abuadEngineeringPortal from "../assets/abuad-engineering/obe-portal-deskt
 import dactionHero from "../assets/daction/daction-desktop-hero.png";
 import dictationGui from "../assets/way-dictation/dictation-gui.png";
 import doctorTerminal from "../assets/kwin-mcp/doctor-terminal.png";
-import doceebotDesktop from "../assets/doceebot/doceebot-desktop.png";
+import doceebotDashboard from "../assets/doceebot/doceebot-dashboard.png";
 
 import firebaseLogo from "../assets/firebase-1.svg";
 import cloudflareLogo from "../assets/cloudflare.svg";
@@ -640,7 +640,7 @@ const moreProjects: MoreProject[] = [
     title: "Doceebot",
     description:
       "Chat-first work memory for people who work away from a desk: send a voice note, photo, or location via WhatsApp or Telegram, and Doceebot turns it into structured work records, summaries, and generated reports.",
-    image: doceebotDesktop,
+    image: doceebotDashboard,
     tags: [
       "Python",
       "FastAPI",
@@ -660,8 +660,8 @@ const moreProjects: MoreProject[] = [
     ],
     links: {
       github: "https://github.com/Samthesurf/Doceebot",
-      site: "https://doceebot.name.ng",
-      siteLabel: "Live",
+      site: "https://doceebot.name.ng/dashboard",
+      siteLabel: "Dashboard",
     },
   },
   {
