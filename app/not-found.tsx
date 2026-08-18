@@ -26,12 +26,6 @@ export default function NotFound() {
     <div className="relative min-h-screen overflow-hidden bg-white text-slate-900 transition-colors duration-300 selection:bg-blue-500/30 selection:text-blue-200 dark:bg-[#030303] dark:text-white">
       <HeaderNav />
 
-      {/* Ambient blue glow behind the icon */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute left-1/2 top-[40%] h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/15 blur-3xl dark:bg-blue-500/20" />
-        <div className="absolute left-1/2 top-[32%] h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-400/10 blur-2xl dark:bg-blue-400/15" />
-      </div>
-
       <main className="relative z-10 flex min-h-screen flex-col items-center justify-center px-5 pb-10 pt-32 text-center sm:px-6">
         {/* Blue 3D map pin */}
         <div className="animate-fade-up mb-7 sm:mb-9">
@@ -41,7 +35,7 @@ export default function NotFound() {
             width={512}
             height={512}
             priority
-            className="h-28 w-28 animate-float drop-shadow-[0_18px_28px_rgba(59,130,246,0.35)] sm:h-36 sm:w-36 lg:h-40 lg:w-40"
+            className="h-28 w-28 drop-shadow-[0_18px_28px_rgba(59,130,246,0.35)] sm:h-36 sm:w-36 lg:h-40 lg:w-40"
           />
         </div>
 
