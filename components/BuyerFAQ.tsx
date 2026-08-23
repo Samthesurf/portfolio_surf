@@ -42,7 +42,7 @@ export default function BuyerFAQ() {
       <div className="container mx-auto max-w-5xl">
         <div className="mb-12 text-center">
           <h2 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white md:text-5xl lg:text-6xl">
-            Questions clients <span className="text-blue-500 dark:text-blue-400">usually ask</span>
+            Questions clients <span className="text-blue-600 dark:text-blue-400">usually ask</span>
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-gray-400">
             Clear answers about scope, communication, delivery, launch, and support before you commit to a project.

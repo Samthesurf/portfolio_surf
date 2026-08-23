@@ -280,7 +280,7 @@ export default function AboutPage() {
                     {/* FAQ Q&A section */}
                     <section className="mt-20 max-w-4xl">
                         <h2 className="text-3xl md:text-4xl font-bold mb-10">
-                            Frequently <span className="text-blue-500 dark:text-blue-400">Asked Questions</span>
+                            Frequently <span className="text-blue-600 dark:text-blue-400">Asked Questions</span>
                         </h2>
                         <div className="space-y-10">
                             {faqItems.map((item) => (
@@ -302,7 +302,7 @@ export default function AboutPage() {
                     {/* Entity-stack / rel="me" social links for stronger identity signals */}
                     <section className="mt-20 max-w-4xl">
                         <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                            Find Samuel <span className="text-blue-500 dark:text-blue-400">elsewhere</span>
+                            Find Samuel <span className="text-blue-600 dark:text-blue-400">elsewhere</span>
                         </h2>
                         <p className="text-slate-600 dark:text-gray-400 mb-8">
                             Verified presences on other platforms. All linked with <code className="text-sm text-slate-500">rel=&quot;me&quot;</code>{" "}
@@ -330,7 +330,7 @@ export default function AboutPage() {
                                             {link.handle}
                                         </p>
                                     </div>
-                                    <span className="text-blue-500 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
+                                    <span className="text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
                                         →
                                     </span>
                                 </a>

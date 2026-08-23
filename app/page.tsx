@@ -28,7 +28,7 @@ export default function Home() {
               <div className="mb-3 sm:mb-6">
                 <AnimatedText
                   text="From idea to launch,"
-                  className="font-rubik-wet-paint text-2xl sm:text-3xl md:text-4xl font-medium text-blue-500 dark:text-blue-400 tracking-wide"
+                  className="font-rubik-wet-paint text-2xl sm:text-3xl md:text-4xl font-medium text-blue-600 dark:text-blue-400 tracking-wide"
                   staggerDuration={0.05}
                 />
               </div>
@@ -45,7 +45,7 @@ export default function Home() {
                   Useful, polished, and ready to launch.
                 </span>
               </h1>
-              <p className="text-blue-500 dark:text-blue-400 text-base sm:text-lg md:text-xl font-medium mb-2">
+              <p className="text-blue-600 dark:text-blue-400 text-base sm:text-lg md:text-xl font-medium mb-2">
                 Samuel Ukpai • Full Stack Software Developer
               </p>
               <p className="text-slate-500 dark:text-gray-400 text-base sm:text-lg md:text-xl max-w-lg mb-6 sm:mb-10 leading-relaxed">

@@ -71,7 +71,7 @@ export default function TestimonialsSection() {
         {/* Section Header */}
         <div className="mb-12 max-w-3xl">
           <h2 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white md:text-5xl lg:text-6xl">
-            Trusted where the work <span className="text-blue-500 dark:text-blue-400">mattered</span>
+            Trusted where the work <span className="text-blue-600 dark:text-blue-400">mattered</span>
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-gray-400">
             Two teams trusted me with work they had to present publicly: an

@@ -311,7 +311,7 @@ export default function CampusCareerCaseStudyPage() {
           <section className="mt-16">
             <h2 className="text-2xl md:text-3xl font-bold mb-6">
               Key{" "}
-              <span className="text-blue-500 dark:text-blue-400">
+              <span className="text-blue-600 dark:text-blue-400">
                 Highlights
               </span>
             </h2>
@@ -323,7 +323,7 @@ export default function CampusCareerCaseStudyPage() {
             <div className="rounded-3xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 p-8">
               <h2 className="text-2xl md:text-3xl font-bold mb-4">
                 The{" "}
-                <span className="text-blue-500 dark:text-blue-400">
+                <span className="text-blue-600 dark:text-blue-400">
                   problem
                 </span>
               </h2>
@@ -340,7 +340,7 @@ export default function CampusCareerCaseStudyPage() {
             <div className="rounded-3xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 p-8">
               <h2 className="text-2xl md:text-3xl font-bold mb-4">
                 The{" "}
-                <span className="text-blue-500 dark:text-blue-400">
+                <span className="text-blue-600 dark:text-blue-400">
                   solution
                 </span>
               </h2>
@@ -359,7 +359,7 @@ export default function CampusCareerCaseStudyPage() {
           <section className="mt-20">
             <h2 className="text-3xl md:text-4xl font-bold mb-8">
               How It Was{" "}
-              <span className="text-blue-500 dark:text-blue-400">Built</span>
+              <span className="text-blue-600 dark:text-blue-400">Built</span>
             </h2>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -399,7 +399,7 @@ export default function CampusCareerCaseStudyPage() {
           <section className="mt-20">
             <h2 className="text-3xl md:text-4xl font-bold mb-8">
               Core{" "}
-              <span className="text-blue-500 dark:text-blue-400">Features</span>
+              <span className="text-blue-600 dark:text-blue-400">Features</span>
             </h2>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -456,7 +456,7 @@ export default function CampusCareerCaseStudyPage() {
           <section className="mt-20">
             <h2 className="text-2xl md:text-3xl font-bold mb-6">
               Product{" "}
-              <span className="text-blue-500 dark:text-blue-400">
+              <span className="text-blue-600 dark:text-blue-400">
                 Screenshots
               </span>
             </h2>

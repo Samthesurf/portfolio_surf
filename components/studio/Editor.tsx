@@ -315,7 +315,7 @@ export default function Editor({ article, onUpdateArticle, onUploadImage, onOpen
       Link.configure({
         openOnClick: false,
         HTMLAttributes: {
-          class: 'text-blue-500 dark:text-blue-400 underline font-semibold',
+          class: 'text-blue-600 dark:text-blue-400 underline font-semibold',
         },
       }),
       CalloutExtension,

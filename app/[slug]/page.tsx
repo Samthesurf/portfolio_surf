@@ -131,13 +131,13 @@ export default async function NameVariantPage({ params }: PageProps) {
         {/* Hero section tailored for this name variant */}
         <main className="relative flex min-h-[calc(100vh-88px)] items-center justify-center pt-28 pb-16 sm:pt-32 lg:min-h-[calc(100vh-100px)]">
           <div className="container mx-auto px-5 sm:px-6 md:px-12 lg:px-24 relative z-10 max-w-4xl text-center">
-            <p className="text-blue-500 dark:text-blue-400 text-lg sm:text-xl font-medium mb-4">
+            <p className="text-blue-600 dark:text-blue-400 text-lg sm:text-xl font-medium mb-4">
               Also known as Samuel Surf, Sam Surf, Nasurf
             </p>
             <h1 className="text-[clamp(2.2rem,8vw,4rem)] md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight mb-6">
               {variant.displayName}
             </h1>
-            <p className="text-blue-500 dark:text-blue-400 text-base sm:text-lg font-medium mb-4">
+            <p className="text-blue-600 dark:text-blue-400 text-base sm:text-lg font-medium mb-4">
               {SITE.tagline}
             </p>
             <p className="text-slate-600 dark:text-gray-400 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed">

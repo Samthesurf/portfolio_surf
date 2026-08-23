@@ -234,7 +234,7 @@ export default function SkillsSection() {
                         }`}
                 >
                     <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                        <span className="text-blue-500 dark:text-blue-400">
+                        <span className="text-blue-600 dark:text-blue-400">
                             Technologies I Use
                         </span>
                     </h2>

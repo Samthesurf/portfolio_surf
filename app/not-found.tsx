@@ -49,7 +49,7 @@ export default function NotFound() {
         <div className="animate-fade-up mb-3" style={{ animationDelay: "0.1s" }}>
           <AnimatedText
             text="Looks like you've drifted off course."
-            className="font-rubik-wet-paint text-xl text-blue-500 dark:text-blue-400 sm:text-2xl md:text-3xl"
+            className="font-rubik-wet-paint text-xl text-blue-600 dark:text-blue-400 sm:text-2xl md:text-3xl"
             staggerDuration={0.035}
           />
         </div>

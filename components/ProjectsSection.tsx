@@ -868,7 +868,7 @@ export default function ProjectsSection() {
         >
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
             <span className="text-slate-900 dark:text-white">Featured </span>
-            <span className="text-blue-500 dark:text-blue-400">Projects</span>
+            <span className="text-blue-600 dark:text-blue-400">Projects</span>
           </h2>
           <p className="text-slate-600 dark:text-gray-400 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
             A showcase of my recent work, highlighting complex full-stack
@@ -1262,7 +1262,7 @@ export default function ProjectsSection() {
         <div className="mt-28">
           <div className="text-center mb-12">
             <h3 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3">
-              More <span className="text-blue-500 dark:text-blue-400">Projects</span>
+              More <span className="text-blue-600 dark:text-blue-400">Projects</span>
             </h3>
             <p className="text-slate-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
               Tools and products I have shipped alongside client work.
