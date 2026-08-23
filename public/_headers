@@ -1,2 +1,12 @@
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
+
+# Markdown negotiation: ensure CDN varies cache on Accept so HTML vs markdown don't collide
+/*.html
+  Vary: Accept, Accept-Encoding
+/*.txt
+  Vary: Accept, Accept-Encoding
+/*.xml
+  Vary: Accept, Accept-Encoding
+/*
+  Vary: Accept, Accept-Encoding

@@ -21,6 +21,12 @@ const quickLinks = [
   { name: "Contact", href: "/#contact" },
 ];
 
+const agentLinks = [
+  { name: "Sitemap", href: "/sitemap.xml" },
+  { name: "llms.txt", href: "/llms.txt" },
+  { name: "llms-full.txt", href: "/llms-full.txt" },
+];
+
 export default function NotFound() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-white text-slate-900 transition-colors duration-300 selection:bg-blue-500/30 selection:text-blue-200 dark:bg-[#030303] dark:text-white">
@@ -103,6 +109,26 @@ export default function NotFound() {
               key={link.name}
               href={link.href}
               className="rounded-full border border-black/10 px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:border-blue-500/60 hover:text-blue-600 dark:border-white/10 dark:text-gray-300 dark:hover:border-blue-400/60 dark:hover:text-blue-400"
+            >
+              {link.name}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Agent-friendly index for crawlers — visible but subtle */}
+        <nav
+          aria-label="Agent index"
+          className="animate-fade-up mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+          style={{ animationDelay: "0.54s" }}
+        >
+          <span className="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-gray-500">
+            For agents:
+          </span>
+          {agentLinks.map((link) => (
+            <Link
+              key={link.name}
+              href={link.href}
+              className="rounded-full border border-dashed border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:border-blue-500/60 hover:text-blue-600 dark:border-white/15 dark:text-gray-400 dark:hover:border-blue-400/60 dark:hover:text-blue-400"
             >
               {link.name}
             </Link>

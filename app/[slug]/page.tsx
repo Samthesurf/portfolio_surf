@@ -14,6 +14,8 @@ interface PageProps {
 }
 
 /** Pre-render all known name variants at build time */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return NAME_VARIANTS.map((v) => ({ slug: v.slug }));
 }

@@ -35,6 +35,7 @@ export default function Home() {
 
               {/* Main Heading */}
               <h1 className="text-[clamp(2.45rem,11vw,4.5rem)] md:text-7xl lg:text-8xl font-bold leading-[1.05] tracking-tight mb-2 sm:mb-4">
+                <span className="sr-only">Samuel Surf — Full Stack Developer — </span>
                 <span className="text-slate-900 dark:text-white">I turn ideas into </span>
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 dark:from-white via-slate-600 dark:via-gray-200 to-slate-400 dark:to-gray-400">
                   reliable digital products
