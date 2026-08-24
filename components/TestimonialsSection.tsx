@@ -6,6 +6,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 import drAoOjo from "../assets/abuad-engineering/dr-ao-ojo.jpeg";
 import anuoluwapoAkinola from "../assets/campus-career/anuoluwapo-akinola.jpg";
+import danielOlajuyigbe from "../assets/daction/daniel-olajuyigbe.jpg";
 
 const testimonials = [
   {
@@ -25,6 +26,15 @@ const testimonials = [
     image: anuoluwapoAkinola,
     imageClassName: "object-cover object-center",
     imageBackdrop: "bg-gradient-to-br from-blue-100 to-slate-100 dark:from-blue-950 dark:to-slate-900",
+  },
+  {
+    project: "DACTION Initiative Website",
+    quote: "I wanna really appreciate you man, the website is incredible. It is crazy how you could conceive exactly what I wanted just based on the ideas and materials I gave you. It absolutely blew my mind and I am so, so glad I decided to work with you on this project for my organization! Also thanks a lot for being so patient, we made many edits and re-edits over and over and you were calm, swift and cheerful through it all. You are not just a phenomenal developer, you are a great person to do business with as well. Bless man, cheers to more works together by God's grace!",
+    name: "Daniel Olajuyigbe",
+    role: "Founder & Executive Director, DACTION Initiative — Youth-led environmental nonprofit, Lekki, Lagos",
+    image: danielOlajuyigbe,
+    imageClassName: "object-cover object-top",
+    imageBackdrop: "bg-gradient-to-br from-emerald-100 via-slate-100 to-blue-50 dark:from-emerald-950 dark:via-slate-900 dark:to-slate-950",
   }
 ];
 
@@ -74,10 +84,11 @@ export default function TestimonialsSection() {
             Trusted where the work <span className="text-blue-600 dark:text-blue-400">mattered</span>
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-gray-400">
-            Two teams trusted me with work they had to present publicly: an
-            accreditation portal used during a COREN review and the event
-            platform behind Campus to Career 2.0. These are their words after
-            the work was delivered.
+            Three teams trusted me with work they had to present publicly: an
+            accreditation portal used during a COREN review, the event
+            platform behind Campus to Career 2.0, and the official website for
+            DACTION Initiative. These are their words after the work was
+            delivered.
           </p>
         </div>
 
