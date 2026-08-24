@@ -345,7 +345,8 @@ export default function HeroVisual() {
 
       portrait = nextPortrait;
       const points = extractPortraitPoints(portrait.canvas, portrait.ctx);
-      const limitedPoints = points.slice(0, CONFIG.MAX_PARTICLES);
+      const effectiveMax = width < 768 ? 3500 : width < 1024 ? 6000 : CONFIG.MAX_PARTICLES;
+      const limitedPoints = points.slice(0, effectiveMax);
       shuffle(limitedPoints);
       particles = limitedPoints.map((point) => new Bird(point));
       introStartTime = performance.now();
