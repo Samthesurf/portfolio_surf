@@ -31,7 +31,7 @@ const testimonials = [
     project: "DACTION Initiative Website",
     quote: "I wanna really appreciate you man, the website is incredible. It is crazy how you could conceive exactly what I wanted just based on the ideas and materials I gave you. It absolutely blew my mind and I am so, so glad I decided to work with you on this project for my organization! Also thanks a lot for being so patient, we made many edits and re-edits over and over and you were calm, swift and cheerful through it all. You are not just a phenomenal developer, you are a great person to do business with as well. Bless man, cheers to more works together by God's grace!",
     name: "Daniel Olajuyigbe",
-    role: "Founder & Executive Director, DACTION Initiative — Youth-led environmental nonprofit, Lekki, Lagos",
+    role: "Founder, DACTION Initiative",
     image: danielOlajuyigbe,
     imageClassName: "object-cover object-top",
     imageBackdrop: "bg-gradient-to-br from-emerald-100 via-slate-100 to-blue-50 dark:from-emerald-950 dark:via-slate-900 dark:to-slate-950",
