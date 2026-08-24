@@ -1,6 +1,6 @@
 import AnimatedText from "../components/AnimatedText";
 import HeaderNav from "../components/HeaderNav";
-import HeroVisual from "../components/HeroVisual";
+import HeroVisual from "../components/DynamicHeroVisual";
 import CapabilitiesSection from "../components/CapabilitiesSection";
 import SkillsSection from "../components/SkillsSection";
 import ProjectsSection from "../components/ProjectsSection";

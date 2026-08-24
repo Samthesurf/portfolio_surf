@@ -219,7 +219,7 @@ export default function CapabilitiesSection() {
             </p>
             <a
               href="#contact"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-blue-500 hover:bg-blue-600 text-white font-bold text-lg shadow-lg shadow-blue-500/20 transition-all duration-300 hover:shadow-blue-500/30 hover:scale-105 active:scale-95 group"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg shadow-lg shadow-blue-500/20 transition-all duration-300 hover:shadow-blue-500/30 hover:scale-105 active:scale-95 group"
             >
               <span>Discuss your project</span>
               <svg
