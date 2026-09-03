@@ -779,18 +779,21 @@ export default function ProjectsSection() {
       : null;
 
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    // NOTE: threshold must stay 0. The section is ~9k px tall on mobile,
+    // so any fractional threshold (e.g. 0.1) can never be reached and the
+    // featured cards would stay invisible forever. Any pixel suffices.
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
         }
       },
-      { threshold: 0.1 },
+      { threshold: 0 },
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    observer.observe(el);
 
     return () => observer.disconnect();
   }, []);
