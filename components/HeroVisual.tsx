@@ -13,7 +13,10 @@ const CONFIG = {
   DETAIL_CONTRAST_THRESHOLD: 15,
   BASE_SPACING: 4.4,
   DETAIL_SPACING: 2.45,
-  MAX_PARTICLES: 9000,
+  // 18000 = June flock density on desktop. The Aug 24 perf pass cut this to
+  // 9000 AND the tier check below misread the container as the viewport, so
+  // desktop actually ran at 3500 and the portrait looked barren.
+  MAX_PARTICLES: 18000,
   BIRD_SIZE: 1.68,
   PORTRAIT_WIDTH_RATIO: 0.86,
   PORTRAIT_HEIGHT_RATIO: 0.86,
@@ -345,7 +348,11 @@ export default function HeroVisual() {
 
       portrait = nextPortrait;
       const points = extractPortraitPoints(portrait.canvas, portrait.ctx);
-      const effectiveMax = width < 768 ? 3500 : width < 1024 ? 6000 : CONFIG.MAX_PARTICLES;
+      // Tier by VIEWPORT width, not container width. The container is ~650px
+      // even on desktop, so a container check wrongly gave desktop the mobile
+      // 3500 cap, which is what made the flock look barren.
+      const vw = window.innerWidth;
+      const effectiveMax = vw < 768 ? 3500 : vw < 1024 ? 6000 : CONFIG.MAX_PARTICLES;
       const limitedPoints = points.slice(0, effectiveMax);
       shuffle(limitedPoints);
       particles = limitedPoints.map((point) => new Bird(point));
