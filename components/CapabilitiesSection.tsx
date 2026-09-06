@@ -149,9 +149,6 @@ export default function CapabilitiesSection() {
 
           {/* Section Heading */}
           <div className="relative z-10 max-w-3xl mb-12 md:mb-16">
-            <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-blue-400">
-              Services I Offer
-            </p>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
               What I can build for you
             </h2>
