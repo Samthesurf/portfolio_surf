@@ -139,6 +139,10 @@ export default function MetadataPanel({ isOpen, onClose, article, onUpdateArticl
                   type="button"
                   onClick={() => {
                     if (article.draft) {
+                      if (!article.content.trim() || !article.excerpt.trim()) {
+                        window.alert('Write some content and add an excerpt before publishing.');
+                        return;
+                      }
                       if (window.confirm('Publish this article now? It will become visible on samuelsurf.me.')) {
                         onUpdateArticle({ draft: false, publishedAt: new Date().toISOString() });
                       }

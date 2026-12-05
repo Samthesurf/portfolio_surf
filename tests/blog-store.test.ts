@@ -55,6 +55,20 @@ test("studio validation rejects executable MDX while allowing fenced code", () =
   }));
 });
 
+test("studio validation allows empty drafts but requires content to publish", () => {
+  const draft = validateBlogDocument({ ...validDocument, draft: true, content: "", excerpt: "" });
+  assert.equal(draft.content, "");
+  assert.equal(draft.excerpt, "");
+  assert.throws(
+    () => validateBlogDocument({ ...validDocument, draft: false, content: "" }),
+    /content is required/,
+  );
+  assert.throws(
+    () => validateBlogDocument({ ...validDocument, draft: false, excerpt: "  " }),
+    /excerpt is required/,
+  );
+});
+
 test("runtime hydration calculates headings and reading metadata", () => {
   const post = hydrateBlogPost(validateBlogDocument(validDocument));
   assert.deepEqual(post.headings.map((heading) => heading.id), ["first-heading", "detail"]);

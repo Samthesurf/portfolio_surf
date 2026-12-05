@@ -6,6 +6,7 @@ import { BubbleMenu } from '@tiptap/react/menus';
 import StarterKit from '@tiptap/starter-kit';
 import CodeBlock from '@tiptap/extension-code-block';
 import Link from '@tiptap/extension-link';
+import Placeholder from '@tiptap/extension-placeholder';
 import { Node as TiptapNode, mergeAttributes } from '@tiptap/core';
 import { Article } from './types';
 import { markdownToHtml, htmlToMarkdown } from '@/lib/editor-converter';
@@ -316,6 +317,16 @@ export default function Editor({ article, onUpdateArticle, onUploadImage, onOpen
         openOnClick: false,
         HTMLAttributes: {
           class: 'text-blue-600 dark:text-blue-400 underline font-semibold',
+        },
+      }),
+      Placeholder.configure({
+        showOnlyCurrent: true,
+        placeholder: ({ node, pos }) => {
+          if (node.type.name === 'heading') return 'Give this section a heading';
+          if (node.type.name === 'blockquote') return 'Quote something worth keeping';
+          if (pos === 0)
+            return 'Start with the idea, problem, or decision that gave you a reason to write this article.';
+          return "Continue writing here. Type '/' for blocks.";
         },
       }),
       CalloutExtension,
@@ -916,6 +927,29 @@ export default function Editor({ article, onUpdateArticle, onUploadImage, onOpen
         )}
 
         {/* Tiptap Canvas */}
+        <style>{`
+          .blog-prose p.is-empty::before,
+          .blog-prose h1.is-empty::before,
+          .blog-prose h2.is-empty::before,
+          .blog-prose h3.is-empty::before,
+          .blog-prose h4.is-empty::before,
+          .blog-prose blockquote.is-empty::before {
+            content: attr(data-placeholder);
+            float: left;
+            height: 0;
+            pointer-events: none;
+            color: #94a3b8;
+            font-weight: 400;
+          }
+          .dark .blog-prose p.is-empty::before,
+          .dark .blog-prose h1.is-empty::before,
+          .dark .blog-prose h2.is-empty::before,
+          .dark .blog-prose h3.is-empty::before,
+          .dark .blog-prose h4.is-empty::before,
+          .dark .blog-prose blockquote.is-empty::before {
+            color: #475569;
+          }
+        `}</style>
         <EditorContent editor={editor} />
       </div>
 

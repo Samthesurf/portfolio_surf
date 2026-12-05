@@ -17,7 +17,16 @@ const slugify = (value: string) =>
     .slice(0, 100);
 
 function toArticle(value: Omit<Article, "id"> & { slug: string }): Article {
-  return { ...value, id: value.slug };
+  // Drafts created before ghost hints existed were seeded with instructional
+  // text as real content. Treat the untouched seed as empty so it never
+  // needs manual deleting and never leaks into published articles.
+  const LEGACY_CONTENT_SEED =
+    "Start with the idea, problem, or decision that gave you a reason to write this article.\n\n## First section\n\nContinue writing here.";
+  const LEGACY_EXCERPT_SEED = "Write a short description for article cards and search results.";
+  const normalized = { ...value };
+  if (normalized.content === LEGACY_CONTENT_SEED) normalized.content = "";
+  if (normalized.excerpt === LEGACY_EXCERPT_SEED) normalized.excerpt = "";
+  return { ...normalized, id: normalized.slug };
 }
 
 export default function StudioPage() {
@@ -251,8 +260,8 @@ export default function StudioPage() {
       schemaVersion: 1 as const,
       slug,
       title,
-      excerpt: "Write a short description for article cards and search results.",
-      content: "Start with the idea, problem, or decision that gave you a reason to write this article.\n\n## First section\n\nContinue writing here.",
+      excerpt: "",
+      content: "",
       publishedAt: now,
       updatedAt: now,
       coverImage: undefined,

@@ -123,7 +123,11 @@ export function validateBlogDocument(input: unknown): BlogDocument {
   const archived = value.archived === true;
   const coverImage = optionalString(value.coverImage, "coverImage", 500);
   const coverAlt = optionalString(value.coverAlt, "coverAlt", 300);
-  const content = requiredString(value.content, "content", 1_000_000);
+  // Drafts may start completely empty (ghost hints guide the writer instead
+  // of seeded text). Publishing still requires real content and an excerpt.
+  const content = draft
+    ? (optionalString(value.content, "content", 1_000_000) ?? "")
+    : requiredString(value.content, "content", 1_000_000);
   assertSafeMdx(content);
 
   if (coverImage && !coverImage.startsWith("/")) {
@@ -143,7 +147,9 @@ export function validateBlogDocument(input: unknown): BlogDocument {
     schemaVersion: 1,
     slug,
     title: requiredString(value.title, "title", 180),
-    excerpt: requiredString(value.excerpt, "excerpt", 320),
+    excerpt: draft
+      ? (optionalString(value.excerpt, "excerpt", 320) ?? "")
+      : requiredString(value.excerpt, "excerpt", 320),
     publishedAt,
     updatedAt,
     coverImage,
