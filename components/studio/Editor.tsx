@@ -670,20 +670,26 @@ export default function Editor({ article, onUpdateArticle, onUploadImage, onOpen
           {/* Callout */}
           <button
             onClick={() => editor?.chain().focus().insertContent({ type: 'callout', content: [{ type: 'paragraph', content: [] }] }).run()}
-            className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors text-[10px] font-bold text-slate-550 dark:text-slate-400"
+            className="flex items-center gap-1.5 px-2 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors text-slate-550 dark:text-slate-400"
             title="Callout Box"
           >
-            <span className="bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 px-2 py-0.5 rounded text-[10px]">Callout</span>
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+            </svg>
+            <span className="text-[11px] font-bold">Callout</span>
           </button>
 
           {/* Image */}
           <button
             onClick={triggerImagePicker}
             disabled={isUploading}
-            className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors text-[10px] font-bold text-slate-550 dark:text-slate-400 disabled:opacity-50"
+            className="flex items-center gap-1.5 px-2 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors text-slate-550 dark:text-slate-400 disabled:opacity-50"
             title="Upload Image"
           >
-            <span className="bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-450 px-2 py-0.5 rounded text-[10px]">
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span className="text-[11px] font-bold">
               {isUploading ? 'Uploading...' : 'Image'}
             </span>
           </button>
@@ -815,7 +821,9 @@ export default function Editor({ article, onUpdateArticle, onUploadImage, onOpen
                   }}
                   className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900/60 transition-colors"
                 >
-                  <span className="bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 px-1 py-0.2 rounded text-[9px] w-4 text-center font-bold">C</span>
+                  <svg className="w-3.5 h-3.5 text-slate-450" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+                  </svg>
                   Callout Box
                 </button>
                 <button
@@ -825,7 +833,9 @@ export default function Editor({ article, onUpdateArticle, onUploadImage, onOpen
                   }}
                   className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900/60 transition-colors"
                 >
-                  <span className="bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-450 px-1 py-0.2 rounded text-[9px] w-4 text-center font-bold">I</span>
+                  <svg className="w-3.5 h-3.5 text-slate-450" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
                   Upload Image
                 </button>
                 <button
