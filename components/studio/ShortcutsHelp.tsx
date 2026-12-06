@@ -46,8 +46,9 @@ export default function ShortcutsHelp({ isOpen, onClose }: ShortcutsHelpProps) {
           >
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-4">
               <h3 className="text-lg font-bold text-slate-950 dark:text-white flex items-center gap-2">
-                <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m-5 4a3 3 0 102.5 1.5M4 17a3 3 0 01-3-3V5a3 3 0 013-3h16a3 3 0 013 3v9a3 3 0 01-3 3H4z" />
+                <svg className="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <rect x="2" y="6" width="20" height="12" rx="2" strokeWidth={2} />
+                  <path strokeLinecap="round" strokeWidth={2} d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6" />
                 </svg>
                 Keyboard Shortcuts
               </h3>
