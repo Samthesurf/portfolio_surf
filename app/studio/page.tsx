@@ -505,7 +505,7 @@ export default function StudioPage() {
 
                 <button
                   onClick={handleManualSave}
-                  className="px-3.5 py-1.5 text-xs font-bold rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300 transition-colors hidden sm:block"
+                  className="relative hidden overflow-hidden rounded-lg border border-black/80 bg-gradient-to-b from-zinc-700 via-zinc-900 to-black px-3.5 py-1.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),0_1px_2px_rgba(0,0,0,0.3)] transition-all duration-150 hover:from-zinc-600 hover:via-zinc-800 hover:to-zinc-950 active:translate-y-[0.5px] active:shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] dark:border-white/70 dark:from-white dark:via-zinc-100 dark:to-zinc-300 dark:text-black dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9),0_1px_2px_rgba(0,0,0,0.5)] dark:hover:from-white dark:hover:via-white dark:hover:to-zinc-200 sm:block"
                 >
                   Save
                 </button>
@@ -570,9 +570,10 @@ export default function StudioPage() {
               </p>
               <button
                 onClick={handleCreateArticle}
-                className="px-5 py-2.5 rounded-xl font-bold text-xs bg-slate-900 dark:bg-white text-white dark:text-black hover:bg-slate-700 dark:hover:bg-gray-200 transition-colors shadow-lg shadow-primary-glow"
+                className="relative overflow-hidden rounded-xl border border-black/80 bg-gradient-to-b from-zinc-700 via-zinc-900 to-black px-5 py-2.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),0_1px_2px_rgba(0,0,0,0.3),0_4px_12px_-3px_rgba(0,0,0,0.45)] transition-all duration-150 hover:from-zinc-600 hover:via-zinc-800 hover:to-zinc-950 active:translate-y-[0.5px] active:shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] dark:border-white/70 dark:from-white dark:via-zinc-100 dark:to-zinc-300 dark:text-black dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9),0_1px_2px_rgba(0,0,0,0.5),0_0_12px_rgba(255,255,255,0.14)] dark:hover:from-white dark:hover:via-white dark:hover:to-zinc-200"
               >
                 Create New Article
+                <span aria-hidden="true" className="pointer-events-none absolute inset-x-4 top-1/2 h-[46%] -translate-y-1/2 rounded-md bg-gradient-to-b from-transparent via-white/[0.05] to-transparent [mask-image:linear-gradient(to_right,transparent,black_30%,black_70%,transparent)] dark:via-black/[0.04]" />
               </button>
             </div>
           )}
@@ -615,7 +616,7 @@ export default function StudioPage() {
               <button
                 type="submit"
                 disabled={!newArticleTitle.trim() || saveStatus === 'saving'}
-                className="rounded-lg bg-slate-950 px-4 py-2 text-xs font-bold text-white shadow-lg transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-black dark:hover:bg-slate-200"
+                className="rounded-lg border border-black/80 bg-gradient-to-b from-zinc-700 via-zinc-900 to-black px-4 py-2 text-xs font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),0_1px_2px_rgba(0,0,0,0.3)] transition-all duration-150 hover:from-zinc-600 hover:via-zinc-800 hover:to-zinc-950 active:translate-y-[0.5px] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/70 dark:from-white dark:via-zinc-100 dark:to-zinc-300 dark:text-black dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9),0_1px_2px_rgba(0,0,0,0.5)] dark:hover:from-white dark:hover:via-white dark:hover:to-zinc-200"
               >
                 Create draft
               </button>
