@@ -96,12 +96,14 @@ export default function Sidebar({
             onCreateArticle();
             if (onCloseMobileSidebar) onCloseMobileSidebar();
           }}
-          className="w-full py-2.5 px-4 rounded-xl font-bold text-xs bg-blue-500 hover:bg-blue-600 text-white transition-colors shadow-[0_2px_10px_rgba(59,130,246,0.4)] flex items-center justify-center gap-2"
+          className="group relative inline-flex w-full items-center justify-center gap-1.5 overflow-hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold tracking-[0.01em] text-white antialiased select-none cursor-pointer bg-gradient-to-b from-[#4C90F8] via-[#3B82F6] to-[#2E73E6] dark:from-[#478AF7] dark:via-[#3B82F6] dark:to-[#296BE0] border border-[#2563EB]/80 dark:border-[#60A5FA]/25 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),0_1px_2px_rgba(0,0,0,0.18),0_4px_12px_-3px_rgba(59,130,246,0.34)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),0_1px_2px_rgba(0,0,0,0.55),0_6px_16px_-4px_rgba(59,130,246,0.36)] transition-all duration-150 ease-out hover:from-[#5798F9] hover:via-[#468AF7] hover:to-[#357AE9] dark:hover:from-[#5293F8] dark:hover:via-[#4588F7] dark:hover:to-[#3277E7] hover:border-[#2563EB]/90 dark:hover:border-[#93C5FD]/35 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.34),0_2px_4px_rgba(0,0,0,0.2),0_8px_18px_-4px_rgba(59,130,246,0.44)] dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),0_2px_6px_rgba(0,0,0,0.6),0_8px_20px_-4px_rgba(59,130,246,0.46)] active:translate-y-[0.5px] active:scale-[0.99] active:from-[#3377E9] active:via-[#2D70E2] active:to-[#2663CE] dark:active:from-[#3174E5] dark:active:via-[#2B6CD9] dark:active:to-[#235DC4] active:shadow-[inset_0_1px_2px_rgba(0,0,0,0.24),0_1px_1px_rgba(0,0,0,0.2)] dark:active:shadow-[inset_0_1px_2px_rgba(0,0,0,0.38),0_1px_2px_rgba(0,0,0,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]/65 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#060606]"
         >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" className="h-3.5 w-3.5 shrink-0 opacity-95 transition-transform duration-150 ease-out group-hover:scale-105 group-active:scale-95">
+            <path d="M8 3.25v9.5M3.25 8h9.5" />
           </svg>
           New Article
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-4 top-1/2 h-[46%] -translate-y-1/2 rounded-md bg-gradient-to-b from-transparent via-white/[0.12] to-transparent [mask-image:linear-gradient(to_right,transparent,black_30%,black_70%,transparent)]" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-white/60 to-transparent" />
         </button>
 
         {/* Search */}
