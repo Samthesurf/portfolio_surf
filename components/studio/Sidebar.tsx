@@ -66,12 +66,8 @@ export default function Sidebar({
             </span>
           </div>
           <div className="flex flex-col gap-1 min-w-0">
-            <span className="text-[13px] font-semibold leading-none tracking-[-0.015em] text-zinc-900 dark:text-zinc-100 truncate">
+            <span className="text-[17px] font-semibold leading-none tracking-[-0.02em] text-zinc-900 dark:text-zinc-100 truncate">
               Samuel Surf
-            </span>
-            <span className="inline-flex items-center gap-1.5 self-start px-1.5 py-[2px] rounded-[4px] text-[9px] font-semibold uppercase tracking-[0.14em] leading-none bg-blue-500/[0.08] dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 ring-1 ring-inset ring-blue-500/20 dark:ring-blue-400/20">
-              <span className="w-1 h-1 rounded-full bg-blue-500 dark:bg-blue-400 shrink-0" aria-hidden="true" />
-              Studio
             </span>
           </div>
         </div>
