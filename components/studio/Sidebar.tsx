@@ -99,7 +99,6 @@ export default function Sidebar({
           </svg>
           New Article
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-4 top-1/2 h-[46%] -translate-y-1/2 rounded-md bg-gradient-to-b from-transparent via-white/[0.05] dark:via-black/[0.04] to-transparent [mask-image:linear-gradient(to_right,transparent,black_30%,black_70%,transparent)]" />
-          <span aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-white/20 dark:via-black/10 to-transparent" />
         </button>
 
         {/* Search */}
