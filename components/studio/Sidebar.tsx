@@ -59,15 +59,18 @@ export default function Sidebar({
     <div className="w-full h-full flex flex-col bg-slate-50 dark:bg-[#060606] border-r border-slate-200 dark:border-slate-800/80">
       {/* Brand Header */}
       <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800/85 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-slate-900 dark:bg-white flex items-center justify-center font-bold text-sm text-white dark:text-black shadow-md shadow-primary-glow">
-            S
+        <div className="flex items-center gap-2.5 select-none">
+          <div className="relative w-8 h-8 shrink-0 rounded-[9px] bg-gradient-to-b from-zinc-800 to-zinc-950 dark:from-zinc-800 dark:to-zinc-900 border border-zinc-950/90 dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.16)] dark:shadow-[0_2px_6px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] flex items-center justify-center">
+            <span className="text-[13px] font-semibold leading-none tracking-[-0.02em] text-zinc-50">
+              S
+            </span>
           </div>
-          <div>
-            <span className="font-bold text-xs uppercase tracking-widest text-slate-850 dark:text-white block">
+          <div className="flex flex-col gap-1 min-w-0">
+            <span className="text-[13px] font-semibold leading-none tracking-[-0.015em] text-zinc-900 dark:text-zinc-100 truncate">
               Samuel Surf
             </span>
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.2 rounded-full text-[9px] font-bold bg-blue-500/10 text-blue-500 border border-blue-500/20 uppercase tracking-widest mt-0.5 animate-pulse-slow">
+            <span className="inline-flex items-center gap-1.5 self-start px-1.5 py-[2px] rounded-[4px] text-[9px] font-semibold uppercase tracking-[0.14em] leading-none bg-blue-500/[0.08] dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 ring-1 ring-inset ring-blue-500/20 dark:ring-blue-400/20">
+              <span className="w-1 h-1 rounded-full bg-blue-500 dark:bg-blue-400 shrink-0" aria-hidden="true" />
               Studio
             </span>
           </div>
