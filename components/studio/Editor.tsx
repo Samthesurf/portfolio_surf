@@ -392,13 +392,22 @@ export default function Editor({ article, onUpdateArticle, onUploadImage, onOpen
     const positionForElement = (candidate: globalThis.Node | null) => {
       try {
         let blockElement = candidate instanceof HTMLElement ? candidate : candidate?.parentElement;
-        if (!blockElement || !editor.view.dom.contains(blockElement)) return;
+        const scrollContainer = editor.view.dom.parentElement;
+        if (!blockElement || !scrollContainer || !editor.view.dom.contains(blockElement)) return;
         while (blockElement.parentElement && blockElement.parentElement !== editor.view.dom) {
           blockElement = blockElement.parentElement;
         }
-        const editorBounds = editor.view.dom.getBoundingClientRect();
-        const blockBounds = blockElement.getBoundingClientRect();
-        setSideMenuTop(blockBounds.top - editorBounds.top + 12);
+        if (blockElement === editor.view.dom) return;
+        // Walk layout offsets up to the scrolling container (the side
+        // control's offset parent) so padding and scroll never shift it
+        // away from the block holding the cursor.
+        let top = 0;
+        let ancestor: HTMLElement | null = blockElement;
+        while (ancestor && ancestor !== scrollContainer) {
+          top += ancestor.offsetTop;
+          ancestor = ancestor.offsetParent as HTMLElement | null;
+        }
+        setSideMenuTop(top + blockElement.offsetHeight / 2);
         setShowSideMenu(true);
       } catch {
         setShowSideMenu(false);
@@ -413,11 +422,13 @@ export default function Editor({ article, onUpdateArticle, onUploadImage, onOpen
 
     editor.on('selectionUpdate', updateFromSelection);
     editor.on('focus', handleFocus);
+    window.addEventListener('resize', updateFromSelection);
     updateFromSelection();
 
     return () => {
       editor.off('selectionUpdate', updateFromSelection);
       editor.off('focus', handleFocus);
+      window.removeEventListener('resize', updateFromSelection);
     };
   }, [editor]);
 
