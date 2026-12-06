@@ -389,23 +389,31 @@ export default function Editor({ article, onUpdateArticle, onUploadImage, onOpen
   useEffect(() => {
     if (!editor) return;
 
+    // Nearest positioned ancestor of the editable canvas: the offset
+    // parent the floating control is positioned against. Cached because
+    // the layout does not change while the editor lives.
+    let layoutContainer: HTMLElement | null = editor.view.dom.parentElement;
+    while (layoutContainer && getComputedStyle(layoutContainer).position === 'static') {
+      layoutContainer = layoutContainer.parentElement;
+    }
+
     const positionForElement = (candidate: globalThis.Node | null) => {
       try {
         let blockElement = candidate instanceof HTMLElement ? candidate : candidate?.parentElement;
-        const scrollContainer = editor.view.dom.parentElement;
-        if (!blockElement || !scrollContainer || !editor.view.dom.contains(blockElement)) return;
+        if (!blockElement || !layoutContainer || !editor.view.dom.contains(blockElement)) return;
         while (blockElement.parentElement && blockElement.parentElement !== editor.view.dom) {
           blockElement = blockElement.parentElement;
         }
         if (blockElement === editor.view.dom) return;
-        // Walk layout offsets up to the scrolling container (the side
-        // control's offset parent) so padding and scroll never shift it
-        // away from the block holding the cursor.
+        // Walk the offset-parent chain (exact in layout terms, immune to
+        // scroll and padding) and stop at the positioned container.
         let top = 0;
         let ancestor: HTMLElement | null = blockElement;
-        while (ancestor && ancestor !== scrollContainer) {
+        while (ancestor && ancestor !== layoutContainer) {
           top += ancestor.offsetTop;
-          ancestor = ancestor.offsetParent as HTMLElement | null;
+          const next = ancestor.offsetParent as HTMLElement | null;
+          if (!next || next === ancestor) break;
+          ancestor = next;
         }
         setSideMenuTop(top + blockElement.offsetHeight / 2);
         setShowSideMenu(true);
